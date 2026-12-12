@@ -17,23 +17,6 @@ Shumat ruhen në centë. Pagesat, rezervimet dhe njoftimet regjistrohen në list
 
 Hapni terminalin në rrënjën e repository-t. Zgjidhni vetëm një bllok komandash.
 
-### Java me JDK 21
-
-```bash
-cd Week-02/01-SRP/Java
-javac -encoding UTF-8 -d out src/*.java
-java -cp out Main
-java -cp out ReservationTest
-```
-
-### C# me .NET 8 SDK
-
-```bash
-cd Week-02/01-SRP/CSharp
-dotnet run
-dotnet run -- --test
-```
-
 ### Python 3.10 ose më i ri
 
 ```bash
