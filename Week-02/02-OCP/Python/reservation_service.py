@@ -1,23 +1,31 @@
+from notifications import ConfirmationNotifier
+from payments import PaymentLedger
 from pricing_service import PricingService
 from reservation import Reservation
 
 
 class ReservationService:
-    def __init__(self, course):
+    def __init__(self, course, pricing=None):
         self.course = course
-        self.pricing = PricingService()
-        self.charges = []
+        self.pricing = pricing or PricingService()
+        self.payments = PaymentLedger()
+        self.notifier = ConfirmationNotifier()
         self.rows = []
-        self.messages = []
+
+    @property
+    def charges(self):
+        return self.payments.charges
+
+    @property
+    def messages(self):
+        return self.notifier.messages
 
     def reserve(self, student):
         if self.course.seats <= 0:
             return "FULL"
-        fee = self.course.fee
-        total = self.pricing.price(student.plan, fee)
-        self.charges.append(total)
+        total = self.pricing.price(student.plan, self.course.fee)
+        self.payments.charge(total)
         self.course.seats -= 1
         self.rows.append(Reservation(student.name, self.course.title, total))
-        price = f"{total // 100},{total % 100:02d} €"
-        self.messages.append(f"{student.name}, {self.course.title} u konfirmua për {price}")
+        self.notifier.send(student, self.course, total)
         return "CONFIRMED"

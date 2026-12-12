@@ -1,9 +1,13 @@
+from pricing_plans import NoDiscount, default_plans
+
+
 class PricingService:
+    def __init__(self, plans=None, fallback=None):
+        self.plans = default_plans() if plans is None else dict(plans)
+        self.fallback = fallback or NoDiscount()
+
+    def register(self, name, plan):
+        self.plans[name] = plan
+
     def price(self, plan, fee):
-        if plan == "STUDENT":
-            return fee * 90 // 100
-        if plan == "PROFESSOR":
-            return fee * 80 // 100
-        if plan == "ALUMNI":
-            return fee * 85 // 100
-        return fee
+        return self.plans.get(plan, self.fallback).apply(fee)
