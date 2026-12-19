@@ -1,15 +1,6 @@
-from abc import ABC, abstractmethod
+from administration import Administration
+from booking import Booking
 
 
-class Portal(ABC):
-    @abstractmethod
-    def reserve(self, student):
-        ...
-
-    @abstractmethod
-    def add_seats(self, number):
-        ...
-
-    @abstractmethod
-    def count(self):
-        ...
+class Portal(Booking, Administration):
+    """Qasja e plotë: rezervim + administrim."""
